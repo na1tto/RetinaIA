@@ -1,0 +1,101 @@
+{
+  "modelo_padrao": "residual",
+  "classes": [
+    {
+      "codigo": "DR",
+      "nome": "Retinopatia diabética",
+      "descricao": "Lesões na retina causadas pelo diabetes, como microaneurismas, hemorragias e exsudatos.",
+      "positivos_treino": 376
+    },
+    {
+      "codigo": "MH",
+      "nome": "Opacidade dos meios",
+      "descricao": "Turvação dos meios transparentes do olho (por exemplo, catarata), que deixa a imagem embaçada.",
+      "positivos_treino": 317
+    },
+    {
+      "codigo": "ODC",
+      "nome": "Escavação do disco óptico",
+      "descricao": "Aumento da escavação central do disco óptico, um achado que pode estar associado ao glaucoma.",
+      "positivos_treino": 282
+    },
+    {
+      "codigo": "TSLN",
+      "nome": "Tesselação",
+      "descricao": "Padrão em mosaico no fundo do olho, em que os vasos da coroide ficam visíveis através da retina.",
+      "positivos_treino": 186
+    },
+    {
+      "codigo": "DN",
+      "nome": "Drusas",
+      "descricao": "Pequenos depósitos amarelados sob a retina, que podem estar associados à degeneração macular.",
+      "positivos_treino": 138
+    },
+    {
+      "codigo": "MYA",
+      "nome": "Miopia",
+      "descricao": "Alterações do fundo do olho associadas à miopia, como o afinamento da retina.",
+      "positivos_treino": 101
+    },
+    {
+      "codigo": "ARMD",
+      "nome": "Degeneração macular relacionada à idade",
+      "descricao": "Lesão progressiva da mácula, a região da retina responsável pela visão central.",
+      "positivos_treino": 100
+    },
+    {
+      "codigo": "BRVO",
+      "nome": "Oclusão de ramo da veia retiniana",
+      "descricao": "Bloqueio de um ramo venoso da retina, com hemorragias na região drenada por ele.",
+      "positivos_treino": 73
+    },
+    {
+      "codigo": "OUTROS",
+      "nome": "Outras alterações",
+      "descricao": "Qualquer uma das outras 37 condições do RFMiD, menos frequentes, agrupadas numa só saída.",
+      "positivos_treino": 452
+    }
+  ],
+  "modelos": [
+    {
+      "id": "residual",
+      "nome": "CNN residual",
+      "arquivo": "modelo_residual.keras",
+      "versao": "cnn-residual-seed42",
+      "descricao": "CNN treinada do zero com 5 blocos residuais (y = F(x) + x, atalho 1×1), recorte da retina e 100 épocas.",
+      "tamanho_imagem": 224,
+      "recorte_retina": true,
+      "dropout": 0.3,
+      "metricas": {
+        "auc_media_8_classes_teste": 0.911,
+        "auc_macro_teste": 0.898,
+        "auc_treino": 0.949,
+        "normais_reconhecidas_teste": 0.7,
+        "epocas": 100,
+        "imagens_treino": 1920,
+        "imagens_validacao": 640,
+        "imagens_teste": 640
+      },
+      "arquivo_metricas": "metricas_youden_residual.csv"
+    },
+    {
+      "id": "melhor-cnn",
+      "nome": "Melhor CNN sem atalhos",
+      "arquivo": "modelo_melhor_cnn.keras",
+      "versao": "cnn-recorte-v1",
+      "descricao": "CNN treinada do zero com 4 blocos Conv2D + BatchNorm, sem atalhos, com recorte da retina.",
+      "tamanho_imagem": 224,
+      "recorte_retina": true,
+      "dropout": 0.5,
+      "metricas": {
+        "auc_media_8_classes_teste": 0.83,
+        "auc_macro_teste": 0.819,
+        "epocas": 100,
+        "imagens_treino": 1920,
+        "imagens_validacao": 640,
+        "imagens_teste": 640
+      },
+      "arquivo_metricas": "metricas_youden_melhor_cnn.csv"
+    }
+  ]
+}

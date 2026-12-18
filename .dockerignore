@@ -1,0 +1,9 @@
+# Não vai para a imagem
+**/.venv
+**/__pycache__
+**/*.pyc
+backend/dados
+.git
+.gitignore
+*.md
+*.bat

@@ -1,0 +1,8 @@
+# Arquivos que o "gcloud run deploy --source ." NÃO envia para o Google Cloud
+.gcloudignore
+.git
+.gitignore
+**/.venv/
+**/__pycache__/
+backend/dados/
+*.bat

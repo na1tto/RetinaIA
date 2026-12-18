@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetinaIA · Classificação de doenças da retina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f4a261'/%3E%3Ccircle cx='20' cy='14' r='4' fill='%23fff3dc'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a class="marca" href="#analisar" data-aba="analisar">
+        <svg class="marca-icone" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <radialGradient id="gRetina" cx="45%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#f7b26b"/>
+              <stop offset="100%" stop-color="#c8582a"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="17" fill="url(#gRetina)"/>
+          <path d="M26 17 C 20 12, 14 12, 8 15 M26 17 C 21 22, 15 26, 10 27 M26 17 C 22 18, 15 19, 6 20" stroke="#8a2414" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="17" r="4" fill="#fff1d6"/>
+        </svg>
+        <div>
+          <span class="marca-nome">Retina<b>IA</b></span>
+          <span class="marca-sub">Classificação multi-rótulo de doenças da retina</span>
+        </div>
+      </a>
+
+      <nav class="abas" role="tablist">
+        <button class="aba ativa" data-aba="analisar" role="tab">Analisar</button>
+        <button class="aba" data-aba="historico" role="tab">Histórico</button>
+        <button class="aba" data-aba="sobre" role="tab">Sobre o modelo</button>
+      </nav>
+
+      <div class="status" id="status">
+        <span class="status-ponto"></span>
+        <span class="status-texto">Conectando…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ ANALISAR -->
+    <section class="pagina ativa" id="pagina-analisar">
+      <div class="barra-modelo">
+        <span class="barra-modelo-rotulo">Modelo</span>
+        <div class="seletor-modelo" role="radiogroup" aria-label="Modelo usado na análise"></div>
+        <span class="barra-modelo-dica" id="dica-modelo">Trocar o modelo reanalisa a imagem atual.</span>
+      </div>
+
+      <div class="grade-analise">
+        <!-- Coluna da imagem -->
+        <div class="cartao cartao-imagem">
+          <div class="cartao-cabecalho">
+            <h2>Retinografia</h2>
+            <div class="alternador" id="alternador" hidden>
+              <button class="alt-btn ativo" data-modo="original">Original</button>
+              <button class="alt-btn" data-modo="gradcam">Mapa de atenção</button>
+            </div>
+          </div>
+
+          <label class="zona-envio" id="zona-envio" for="entrada-arquivo">
+            <input type="file" id="entrada-arquivo" accept="image/png,image/jpeg" hidden>
+            <div class="zona-icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </div>
+            <p class="zona-titulo">Arraste uma retinografia aqui</p>
+            <p class="zona-sub">ou <span class="link">clique para escolher</span> · PNG ou JPG até 15 MB</p>
+          </label>
+
+          <div class="visualizador" id="visualizador" hidden>
+            <img id="imagem-principal" alt="Retinografia enviada">
+            <div class="varredura" id="varredura" hidden>
+              <div class="varredura-linha"></div>
+              <span>Analisando…</span>
+            </div>
+            <div class="legenda-gradcam" id="legenda-gradcam" hidden>
+              <span>Atenção para <b id="legenda-classe">—</b></span>
+              <div class="escala"><span>baixa</span><i></i><span>alta</span></div>
+            </div>
+          </div>
+
+          <div class="acoes" id="acoes" hidden>
+            <span class="arquivo-nome" id="arquivo-nome"></span>
+            <button class="btn btn-secundario" id="btn-nova">Nova imagem</button>
+          </div>
+        </div>
+
+        <!-- Coluna do resultado -->
+        <div class="cartao cartao-resultado">
+          <div class="vazio" id="resultado-vazio">
+            <div class="vazio-ilustracao">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>Nenhuma imagem analisada</h3>
+            <p>Envie uma foto do fundo do olho. A rede avalia <b>9 classes</b> ao mesmo tempo e mostra a probabilidade de cada uma.</p>
+          </div>
+
+          <div id="resultado" hidden>
+            <div class="veredito" id="veredito">
+              <div class="veredito-icone" id="veredito-icone"></div>
+              <div>
+                <p class="veredito-rotulo" id="veredito-rotulo"></p>
+                <h3 class="veredito-titulo" id="veredito-titulo"></h3>
+              </div>
+            </div>
+
+            <div class="lista-cabecalho">
+              <span>Classe</span>
+              <span>Probabilidade <i class="dica" title="A linha vertical marca o limiar de decisão de cada classe">?</i></span>
+            </div>
+            <ul class="lista-classes" id="lista-classes"></ul>
+            <p class="nota-gradcam">Clique numa classe para ver <b>onde a rede olhou</b> (Grad-CAM).</p>
+
+            <div class="meta" id="meta"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="aviso">
+        Projeto acadêmico da disciplina de Inteligência Computacional (UEPA). <b>Não é um diagnóstico médico.</b>
+        O modelo foi treinado com 1.920 imagens do dataset RFMiD e erra com frequência.
+      </p>
+    </section>
+
+    <!-- ============================================================ HISTÓRICO -->
+    <section class="pagina" id="pagina-historico">
+      <div class="pagina-cabecalho">
+        <div>
+          <h1>Histórico de análises</h1>
+          <p id="historico-contagem">Carregando…</p>
+        </div>
+      </div>
+      <div class="grade-historico" id="grade-historico"></div>
+      <div class="vazio vazio-largo" id="historico-vazio" hidden>
+        <h3>Nenhuma análise ainda</h3>
+        <p>As imagens que você analisar aparecem aqui, com o resultado salvo no banco de dados.</p>
+        <button class="btn btn-primario" data-aba="analisar">Analisar uma imagem</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ SOBRE -->
+    <section class="pagina" id="pagina-sobre">
+      <div class="pagina-cabecalho">
+        <div>
+          <h1>Sobre o modelo</h1>
+          <p id="sobre-descricao">CNNs treinadas do zero no dataset RFMiD (Retinal Fundus Multi-Disease Image Dataset).</p>
+        </div>
+        <div class="seletor-modelo" role="radiogroup" aria-label="Modelo exibido"></div>
+      </div>
+
+      <div class="grade-metricas" id="grade-metricas"></div>
+
+      <div class="grade-sobre">
+        <div class="cartao">
+          <h2>Comparação por classe <small>(AUC no conjunto de teste)</small></h2>
+          <div class="legenda-comparacao" id="legenda-comparacao"></div>
+          <div class="tabela-auc" id="tabela-auc"></div>
+          <p class="legenda-pequena">AUC = 0,5 equivale a acertar por sorte; 1,0 é separação perfeita.</p>
+        </div>
+
+        <div class="cartao">
+          <h2>Arquitetura <small id="arquitetura-nome"></small></h2>
+          <div class="arquitetura" id="arquitetura"></div>
+          <ul class="ficha">
+            <li><span>Entrada</span><b id="ficha-entrada">—</b></li>
+            <li><span>Perda</span><b>Entropia cruzada binária ponderada</b></li>
+            <li><span>Otimizador</span><b>Adam, taxa 0,001</b></li>
+            <li><span>Aumento de dados</span><b>Rotação, zoom, espelhamento, brilho, contraste</b></li>
+            <li><span>Limiar de decisão</span><b>Youden por classe, escolhido na validação</b></li>
+            <li><span>Parâmetros</span><b id="ficha-parametros">—</b></li>
+            <li><span>Versão</span><b id="sobre-versao">—</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Limiares e métricas por classe <small id="tabela-classes-nome"></small></h2>
+        <div class="tabela-rolagem">
+          <table class="tabela-classes" id="tabela-classes"></table>
+        </div>
+        <p class="legenda-pequena">Sensibilidade, especificidade e precisão medidas no conjunto de teste usando o limiar de cada classe.</p>
+      </div>
+
+      <div class="cartao creditos">
+        <div>
+          <h2>Equipe</h2>
+          <p>Luiz Eduardo Pereira Sousa · Sandro Almeida de Moraes</p>
+        </div>
+        <div>
+          <h2>Ferramentas</h2>
+          <p>Keras/TensorFlow · FastAPI · SQLAlchemy + SQLite · HTML, CSS e JavaScript</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
