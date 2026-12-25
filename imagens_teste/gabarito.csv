@@ -1,0 +1,45 @@
+﻿arquivo,esperado_no_modelo,rotulos_originais,particao_rfmid2,id_rfmid2,tamanho
+00_normal/wnl_1_id534.jpg,normal,WNL,teste,534,512x512
+00_normal/wnl_2_id850.jpg,normal,WNL,teste,850,2048x1536
+00_normal/wnl_3_id851.jpg,normal,WNL,teste,851,2048x1536
+00_normal/wnl_4_id852.jpg,normal,WNL,teste,852,2048x1536
+01_DR_retinopatia_diabetica/dr_1_id641.jpg,DR,DR,teste,641,1504x1000
+01_DR_retinopatia_diabetica/dr_2_id642.jpg,DR,DR,teste,642,1504x1000
+01_DR_retinopatia_diabetica/dr_3_id643.jpg,DR,DR,teste,643,1504x1000
+01_DR_retinopatia_diabetica/dr_4_id644.jpg,DR,DR,teste,644,1504x1000
+02_MH_opacidade_dos_meios/mh_1_id295.jpg,MH,MH,teste,295,512x512
+02_MH_opacidade_dos_meios/mh_2_id298.jpg,MH,MH,teste,298,512x512
+02_MH_opacidade_dos_meios/mh_3_id419.jpg,MH,MH,teste,419,512x512
+02_MH_opacidade_dos_meios/mh_4_id278.jpg,MH,MH,validacao,278,512x512
+03_ODC_escavacao_do_disco/odc_1_id505.jpg,ODC,ODC,teste,505,512x512
+03_ODC_escavacao_do_disco/odc_2_id506.jpg,ODC,ODC,teste,506,512x512
+03_ODC_escavacao_do_disco/odc_3_id545.jpg,ODC,ODC,teste,545,512x512
+03_ODC_escavacao_do_disco/odc_4_id546.jpg,ODC,ODC,teste,546,512x512
+04_TSLN_tesselacao/tsln_1_id514.jpg,TSLN,TSLN,teste,514,512x512
+04_TSLN_tesselacao/tsln_2_id516.jpg,TSLN,TSLN,teste,516,512x512
+04_TSLN_tesselacao/tsln_3_id446.jpg,TSLN,TSLN,validacao,446,512x512
+04_TSLN_tesselacao/tsln_4_id447.jpg,TSLN,TSLN,validacao,447,512x512
+05_DN_drusas/dn_1_id348.jpg,DN,DN,teste,348,512x512
+05_DN_drusas/dn_2_id347.jpg,DN,DN,validacao,347,512x512
+05_DN_drusas/dn_3_id114.jpg,DN,DN,treino,114,512x512
+05_DN_drusas/dn_4_id146.jpg,DN,DN,treino,146,512x512
+06_MYA_miopia/mya_1_id500.jpg,MYA,MYA,teste,500,512x512
+06_MYA_miopia/mya_2_id326.jpg,MYA,MYA,validacao,326,512x512
+06_MYA_miopia/mya_3_id373.jpg,MYA,MYA,validacao,373,512x512
+06_MYA_miopia/mya_4_id374.jpg,MYA,MYA,validacao,374,512x512
+07_ARMD_degeneracao_macular/armd_1_id389.jpg,ARMD,ARMD,teste,389,512x512
+07_ARMD_degeneracao_macular/armd_2_id390.jpg,ARMD,ARMD,teste,390,512x512
+07_ARMD_degeneracao_macular/armd_3_id387.jpg,ARMD,ARMD,validacao,387,512x512
+07_ARMD_degeneracao_macular/armd_4_id388.jpg,ARMD,ARMD,validacao,388,512x512
+08_BRVO_oclusao_de_ramo/brvo_1_id564.jpg,BRVO,BRVO,teste,564,1504x1000
+08_BRVO_oclusao_de_ramo/brvo_2_id565.jpg,BRVO,BRVO,teste,565,1504x1000
+08_BRVO_oclusao_de_ramo/brvo_3_id566.jpg,BRVO,BRVO,teste,566,1504x1000
+08_BRVO_oclusao_de_ramo/brvo_4_id567.jpg,BRVO,BRVO,teste,567,1504x1000
+09_OUTROS_outras_alteracoes/outros_1_id216.jpg,OUTROS,TD,teste,216,512x512
+09_OUTROS_outras_alteracoes/outros_2_id228.jpg,OUTROS,RP,teste,228,512x512
+09_OUTROS_outras_alteracoes/outros_3_id252.jpg,OUTROS,CME,teste,252,512x512
+09_OUTROS_outras_alteracoes/outros_4_id343.jpg,OUTROS,RTR,teste,343,512x512
+10_multiplas_doencas/multi_1_id471.jpg,ODC TSLN,ODC TSLN,teste,471,512x512
+10_multiplas_doencas/multi_2_id492.jpg,TSLN MYA OUTROS,MS MYA TSLN,teste,492,512x512
+10_multiplas_doencas/multi_3_id493.jpg,TSLN MYA OUTROS,MS MYA TSLN,teste,493,512x512
+10_multiplas_doencas/multi_4_id522.jpg,TSLN MYA OUTROS,MYA RPEC TSLN,teste,522,512x512
